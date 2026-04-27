@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register · UBA Schedule</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="emploi.css">
+</head>
+<body>
+  <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+
+  <div id="login-page">
+    <div class="login-bg">
+      <div class="login-grid"></div>
+    </div>
+
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="login-logo-icon">📝</div>
+        <div class="login-logo-text">UBA <span>Register</span></div>
+      </div>
+
+      <h2 class="login-title">Create your account</h2>
+      <p class="login-sub">Register and continue to your dashboard</p>
+
+      <div class="login-error" id="registerError"></div>
+      <div class="login-success" id="registerSuccess"></div>
+
+      <div class="field-group">
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="name">
+        <span class="field-msg" id="fullNameMsg"></span>
+      </div>
+
+      <div class="field-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Choose a username" autocomplete="username">
+        <span class="field-msg" id="usernameMsg"></span>
+      </div>
+
+      <div class="field-group">
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input type="password" id="password" placeholder="Create a password" autocomplete="new-password">
+          <button class="eye-btn" onclick="togglePassword()" id="eyeBtn" title="Show/Hide" type="button">👁</button>
+        </div>
+        <span class="field-msg" id="passwordMsg"></span>
+
+        <div class="pw-rules-box" id="pw-rules-box">
+          <div class="pw-rules-title">Password requirements:</div>
+          <ul class="pw-rules-list">
+            <li class="pw-rule" id="rule-empty"><span class="pw-rule-icon"></span> Not empty</li>
+            <li class="pw-rule" id="rule-length"><span class="pw-rule-icon"></span> At least 6 characters</li>
+            <li class="pw-rule" id="rule-upper"><span class="pw-rule-icon"></span> Starts with an uppercase letter</li>
+            <li class="pw-rule" id="rule-number"><span class="pw-rule-icon"></span> Contains at least one number</li>
+            <li class="pw-rule" id="rule-special"><span class="pw-rule-icon"></span> Contains a special character</li>
+            <li class="pw-rule" id="rule-spaces"><span class="pw-rule-icon"></span> No spaces</li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="login-btn" onclick="handleRegister()">Register →</button>
+
+      <p class="auth-switch">
+        Already have an account? <a href="emploi.html">Sign in</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="register.js"></script>
+</body>
+</html>

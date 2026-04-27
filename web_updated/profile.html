@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile · UBA Schedule</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="emploi.css">
+</head>
+<body>
+  <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+
+  <div id="profile-page">
+    <div class="profile-bg"></div>
+
+    <div class="profile-shell">
+      <section class="profile-summary">
+        <div>
+          <div class="profile-kicker">Account profile</div>
+          <h1>Manage your <span>profile</span></h1>
+          <p>Update your full name, username, and password from one place. Changes are saved to your account immediately.</p>
+        </div>
+
+        <div class="profile-summary-card">
+          <div class="profile-avatar">👤</div>
+          <div>
+            <div class="profile-summary-label">Current account</div>
+            <div class="profile-summary-value" id="summaryName">Loading...</div>
+            <div class="profile-summary-hint" id="summaryUser">@username</div>
+          </div>
+        </div>
+
+        <div class="profile-tips">
+          <div class="profile-tip"><span class="profile-tip-dot"></span><span><strong>Profile details</strong> can be changed without touching your password.</span></div>
+          <div class="profile-tip"><span class="profile-tip-dot"></span><span><strong>Password changes</strong> require your current password for safety.</span></div>
+          <div class="profile-tip"><span class="profile-tip-dot"></span><span>Leave password fields empty if you only want to edit your name or username.</span></div>
+        </div>
+      </section>
+
+      <section class="login-card profile-card">
+        <div class="login-logo">
+          <div class="login-logo-icon">👤</div>
+          <div class="login-logo-text">UBA <span>Profile</span></div>
+        </div>
+
+        <h2 class="login-title">Update account</h2>
+        <p class="login-sub">Edit your profile information and save the changes.</p>
+
+        <div class="login-error" id="profileError"></div>
+        <div class="login-success" id="profileSuccess"></div>
+
+        <div class="field-group">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="name">
+          <span class="field-msg" id="fullNameMsg"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Choose a username" autocomplete="username">
+          <span class="field-msg" id="usernameMsg"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="currentPassword">Current password</label>
+          <div class="password-wrap">
+            <input type="password" id="currentPassword" placeholder="Required only if changing password" autocomplete="current-password">
+            <button class="eye-btn" onclick="togglePassword('currentPassword','currentEyeBtn')" id="currentEyeBtn" title="Show/Hide" type="button">👁</button>
+          </div>
+          <span class="field-msg" id="currentPasswordMsg"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="newPassword">New password</label>
+          <div class="password-wrap">
+            <input type="password" id="newPassword" placeholder="Leave empty to keep current password" autocomplete="new-password">
+            <button class="eye-btn" onclick="togglePassword('newPassword','newEyeBtn')" id="newEyeBtn" title="Show/Hide" type="button">👁</button>
+          </div>
+          <span class="field-msg" id="newPasswordMsg"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="confirmPassword">Confirm new password</label>
+          <input type="password" id="confirmPassword" placeholder="Confirm new password" autocomplete="new-password">
+          <span class="field-msg" id="confirmPasswordMsg"></span>
+          <div class="profile-form-note">Leave the password fields empty if you do not want to change your password.</div>
+        </div>
+
+        <div class="profile-actions">
+          <button class="secondary-btn" type="button" onclick="window.location.href='dashboard.html'">Back to dashboard</button>
+          <button class="login-btn" type="button" onclick="saveProfile()">Save changes</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · UBA Schedule</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="emploi.css">
+</head>
+<body>
+  <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+
+  <div id="app-page" style="display:block;">
+    <div class="topbar">
+      <div class="topbar-logo">
+        <div class="topbar-logo-dot">🎓</div>
+        UBA <span>Schedule</span>
+      </div>
+      <div class="topbar-meta">3-CSE · 2nd Semester 2025/2026</div>
+
+      <div class="topbar-right">
+        <span class="welcome-msg" id="welcomeMsg"></span>
+
+        <div class="group-tabs">
+          <button class="group-tab active" onclick="filterGroup(this,'all')">All</button>
+          <button class="group-tab" onclick="filterGroup(this,'G1')">G1</button>
+          <button class="group-tab" onclick="filterGroup(this,'G2')">G2</button>
+          <button class="group-tab" onclick="filterGroup(this,'G3')">G3</button>
+        </div>
+
+        <button class="profile-btn" onclick="window.location.href='profile.html'">Profile</button>
+        <button class="admin-btn" id="adminBtn" onclick="window.location.href='admin.html'" style="display:none;">⚙ Admin</button>
+        <button class="logout-btn" onclick="logout()">Sign out</button>
+      </div>
+    </div>
+
+    <div class="schedule-container">
+      <div class="page-header">
+        <div style="flex: 1;">
+          <h1>Weekly <span>Schedule</span></h1>
+          <p>Faculty of Mathematics, Computer Science and Material Science · Computer Science Dept.</p>
+          <input type="text" id="moduleSearchInput" placeholder="🔍 Search modules by name or teacher..." class="schedule-search-input" onkeyup="filterModules()">
+        </div>
+      </div>
+
+      <div class="stats-row" id="statsRow"></div>
+
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot course"></div> Lecture (Course)</div>
+        <div class="legend-item"><div class="legend-dot tw"></div> Tutorial (TW)</div>
+        <div class="legend-item"><div class="legend-dot pw"></div> Practical (PW)</div>
+      </div>
+
+      <div class="days-grid" id="daysGrid"></div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
